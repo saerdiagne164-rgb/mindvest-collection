@@ -276,6 +276,54 @@
             color: var(--or);
         }
 
+        /* STATISTIQUES */
+
+        .stats-section {
+            padding: 75px 0;
+            background: var(--beige);
+            text-align: center;
+        }
+
+        .stats-eyebrow {
+            margin-bottom: 10px;
+            color: var(--gris);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .stats-section .gold-line {
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            height: 100%;
+            padding: 25px 12px;
+            border: 1px solid rgba(23, 42, 36, .08);
+            border-radius: 12px;
+            background: var(--blanc);
+        }
+
+        .stat-value {
+            margin-bottom: 6px;
+            color: var(--noir);
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 800;
+        }
+
+        #chiffreAffaires {
+            font-size: clamp(21px, 3vw, 32px);
+        }
+
+        .stat-label {
+            margin: 0;
+            color: var(--gris);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         /* CONTACT */
 
         .contact {
