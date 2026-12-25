@@ -56,7 +56,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link cart" href="#produits">
+                    <a class="nav-link cart" href="#contact">
                         PANIER (<span id="nombrePanier">0</span>)
                     </a>
                 </li>
@@ -225,23 +225,61 @@
 
     <div class="container">
 
-        <h2 class="section-title">RESTONS EN CONTACT</h2>
+        <h2 class="section-title">FINALISER MA COMMANDE</h2>
 
         <div class="gold-line"></div>
 
-        <p>
-            Une question sur nos collections ?
-            L'équipe MIND-VEST est à votre écoute.
+        <p class="mb-4">
+            Vérifiez votre panier, renseignez vos coordonnées et envoyez votre commande via WhatsApp.
         </p>
 
-        <!-- Remplacer par votre numéro WhatsApp -->
+        <form id="formulaireCommande" class="order-form">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label" for="nomClient">Nom complet</label>
+                    <input class="form-control" type="text" id="nomClient"
+                        name="nom" autocomplete="name" required>
+                </div>
 
-        <a href="https://wa.me/221785968951" target="_blank"
-            class="btn btn-dark px-4 py-3 mt-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="telephoneClient">Téléphone</label>
+                    <input class="form-control" type="tel" id="telephoneClient"
+                        name="telephone" autocomplete="tel" required>
+                </div>
 
-            CONTACTER MIND-VEST
+                <div class="col-12">
+                    <label class="form-label" for="adresseClient">Adresse de livraison</label>
+                    <textarea class="form-control" id="adresseClient" name="adresse"
+                        rows="2" autocomplete="street-address" required></textarea>
+                </div>
 
-        </a>
+                <div class="col-12">
+                    <label class="form-label" for="instructionsCommande">
+                        Instructions complémentaires <span class="text-muted">(facultatif)</span>
+                    </label>
+                    <textarea class="form-control" id="instructionsCommande"
+                        name="instructions" rows="2"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <div class="order-summary">
+                        <h3 class="h5 mb-3">Récapitulatif du panier</h3>
+                        <ul id="resumeCommande" class="order-items mb-3" aria-live="polite"></ul>
+                        <p class="order-total mb-0">
+                            Total : <strong id="totalCommande">0 FCFA</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <p id="erreurCommande" class="text-danger mt-3 mb-0" role="alert"></p>
+            <p id="confirmationCommande" class="text-success mt-3 mb-0"
+                role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-gold mt-4">
+                VALIDER ET CONTINUER SUR WHATSAPP
+            </button>
+        </form>
 
     </div>
 

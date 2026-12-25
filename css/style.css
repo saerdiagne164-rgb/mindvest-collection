@@ -283,6 +283,43 @@
             text-align: center;
         }
 
+        .order-form {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 14px;
+            background: var(--blanc);
+            box-shadow: 0 8px 28px rgba(23, 42, 36, .08);
+            text-align: left;
+        }
+
+        .order-form .form-label {
+            color: var(--noir);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .order-form .form-control:focus {
+            border-color: var(--or);
+            box-shadow: 0 0 0 .2rem rgba(199, 121, 82, .18);
+        }
+
+        .order-summary {
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--beige);
+        }
+
+        .order-items {
+            padding-left: 20px;
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+        .order-total {
+            color: var(--noir);
+        }
+
         /* FOOTER */
 
         footer {
@@ -315,6 +352,10 @@
 
             .product-image {
                 height: 250px;
+            }
+
+            .order-form {
+                padding: 20px;
             }
 
         }
