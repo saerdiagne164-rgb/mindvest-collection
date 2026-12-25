@@ -4,7 +4,6 @@ const produits = [
         nom: "Tee-shirt Essentiel",
         categorie: "Tee-shirt",
         description: "Une coupe incontournable, douce et facile à porter au quotidien.",
-        stock: 10,
         prix: 8000,
         image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"
     },

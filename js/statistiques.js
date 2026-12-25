@@ -1,7 +1,7 @@
 const statistiques = {
-    chiffreAffairesConfirme: 65000,
-    followers: 17005,
-    visitesSite: 670,
+    chiffreAffairesConfirme: 0,
+    followers: 0,
+    visitesSite: 0  ,
     commandesConfirmees: 0
 };
 

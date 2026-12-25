@@ -6,6 +6,7 @@ const nombrePanier = document.getElementById("nombrePanier");
 const formulaireCommande = document.getElementById("formulaireCommande");
 const resumeCommande = document.getElementById("resumeCommande");
 const totalCommande = document.getElementById("totalCommande");
+const taillesDisponibles = ["M", "L", "XL", "XXL", "XXXL"];
 
 
 // 3. FONCTION AFFICHER LES PRODUITS
@@ -52,6 +53,22 @@ function afficherProduits(liste) {
                             ${produit.prix.toLocaleString("fr-FR")} FCFA
 
                         </div>
+
+                        ${produit.categorie !== "Bonnet" ? `
+                            <label class="form-label product-size-label"
+                                for="taille-${produit.id}">
+                                ${produit.categorie === "Pack"
+                                    ? "Taille du tee-shirt et du sweat-shirt"
+                                    : "Taille"}
+                            </label>
+                            <select class="form-select product-size-select mb-3"
+                                id="taille-${produit.id}" required>
+                                <option value="" selected disabled>Choisir une taille</option>
+                                ${taillesDisponibles.map(taille =>
+                                    `<option value="${taille}">${taille}</option>`
+                                ).join("")}
+                            </select>
+                        ` : ""}
 
                         <button class="btn add-btn w-100"
                             onclick="ajouterPanier(${produit.id})">
@@ -118,8 +135,9 @@ function mettreAJourResumeCommande() {
     let total = 0;
     let nombreArticles = 0;
 
-    panier.forEach((quantite, id) => {
-        const produit = produits.find(p => p.id === id);
+    panier.forEach((quantite, cle) => {
+        const [id, taille] = cle.split(":");
+        const produit = produits.find(p => p.id === Number(id));
 
         if (!produit) return;
 
@@ -128,8 +146,9 @@ function mettreAJourResumeCommande() {
         nombreArticles += quantite;
 
         const ligne = document.createElement("li");
-        ligne.textContent =
-            `${produit.nom} × ${quantite} — ${sousTotal.toLocaleString("fr-FR")} FCFA`;
+        const detailTaille = taille ? ` (taille ${taille})` : "";
+        ligne.textContent = `${produit.nom}${detailTaille} × ${quantite} — ` +
+            `${sousTotal.toLocaleString("fr-FR")} FCFA`;
         resumeCommande.appendChild(ligne);
     });
 
@@ -143,19 +162,35 @@ function mettreAJourResumeCommande() {
     totalCommande.textContent = `${total.toLocaleString("fr-FR")} FCFA`;
 }
 
-function ajouterPanier(id) {
+function ajouterPanier(id, taille) {
 
     const produit = produits.find(p => p.id === id);
 
     if (!produit) return;
 
-    panier.set(id, (panier.get(id) || 0) + 1);
+    if (produit.categorie !== "Bonnet") {
+        const selectTaille = document.getElementById(`taille-${id}`);
+        taille = selectTaille.value;
+
+        if (!taillesDisponibles.includes(taille)) {
+            selectTaille.focus();
+            document.getElementById("messageToast").textContent =
+                `Choisissez une taille pour ${produit.nom}.`;
+            bootstrap.Toast.getOrCreateInstance(
+                document.getElementById("notification")
+            ).show();
+            return;
+        }
+    }
+
+    const clePanier = `${id}:${taille || ""}`;
+    panier.set(clePanier, (panier.get(clePanier) || 0) + 1);
     mettreAJourResumeCommande();
 
     // MESSAGE DE NOTIFICATION
 
     document.getElementById("messageToast").textContent =
-        produit.nom + " ajouté au panier !";
+        `${produit.nom}${taille ? ` taille ${taille}` : ""} ajouté au panier !`;
 
     // AFFICHAGE DU TOAST
 
@@ -183,15 +218,19 @@ formulaireCommande.addEventListener("submit", function(event) {
         return;
     }
 
-    const lignesCommande = Array.from(panier.entries()).map(([id, quantite]) => {
-        const produit = produits.find(p => p.id === id);
+    const lignesCommande = Array.from(panier.entries()).map(([cle, quantite]) => {
+        const [id, taille] = cle.split(":");
+        const produit = produits.find(p => p.id === Number(id));
         const sousTotal = produit.prix * quantite;
-        return `- ${produit.nom} x ${quantite} : ${sousTotal.toLocaleString("fr-FR")} FCFA`;
+        const detailTaille = taille ? ` (taille ${taille})` : "";
+        return `- ${produit.nom}${detailTaille} x ${quantite} : ` +
+            `${sousTotal.toLocaleString("fr-FR")} FCFA`;
     });
 
     const donnees = new FormData(formulaireCommande);
-    const total = Array.from(panier.entries()).reduce((somme, [id, quantite]) => {
-        const produit = produits.find(p => p.id === id);
+    const total = Array.from(panier.entries()).reduce((somme, [cle, quantite]) => {
+        const [id] = cle.split(":");
+        const produit = produits.find(p => p.id === Number(id));
         return somme + produit.prix * quantite;
     }, 0);
 

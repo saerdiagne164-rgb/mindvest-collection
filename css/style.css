@@ -242,6 +242,17 @@
             color: var(--noir);
         }
 
+        .product-size-label {
+            margin-bottom: 6px;
+            color: var(--noir);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-size-select {
+            font-size: 13px;
+        }
+
         .add-btn {
             background: var(--noir);
             color: white;
